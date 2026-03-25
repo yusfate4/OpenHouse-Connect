@@ -1,0 +1,199 @@
+/* Listings Page Specific Styles */
+.listings-layout {
+  display: flex;
+  height: calc(100vh - 80px); /* Full height minus header */
+  overflow: hidden;
+  position: relative;
+  background-color: var(--color-bg);
+}
+
+.listings-map {
+  flex: 1;
+  background-color: #CBD5E1;
+  position: relative;
+  height: 100%;
+}
+
+.listings-map iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  filter: grayscale(20%); /* Artistic touch */
+}
+
+/* Custom map marker style for demo */
+.map-marker {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -100%);
+  background-color: var(--color-primary);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: var(--elevation-2);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.map-marker::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 6px 6px 0;
+  border-style: solid;
+  border-color: var(--color-primary) transparent transparent transparent;
+}
+
+.listings-content {
+  width: 55%;
+  max-width: 900px;
+  overflow-y: auto;
+  padding: 32px;
+  background-color: var(--color-bg);
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-text-muted) transparent;
+}
+.listings-content::-webkit-scrollbar {
+  width: 6px;
+}
+.listings-content::-webkit-scrollbar-thumb {
+  background-color: var(--color-text-muted);
+  border-radius: 10px;
+}
+
+.listings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.listings-header h1 {
+  font-size: 2rem;
+  color: var(--color-primary-dark);
+}
+.listings-meta {
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.listings-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.filter-chip {
+  padding: 8px 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+.filter-chip:hover {
+  background-color: var(--color-primary-light);
+  color: #fff;
+  border-color: var(--color-primary-light);
+}
+.filter-chip.active {
+  background-color: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.listings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding-bottom: 60px; /* Space for mobile map overlay button */
+}
+
+.btn-map-overlay {
+  display: none;
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  border-radius: 40px;
+  padding: 14px 32px;
+  box-shadow: var(--elevation-3);
+  background-color: var(--color-primary-dark);
+  color: #fff;
+  font-weight: 600;
+  font-size: 1rem;
+  display: none; /* Controlled by flex in media query */
+  align-items: center;
+  gap: 8px;
+  transition: transform var(--transition-fast);
+}
+.btn-map-overlay:active {
+  transform: translateX(-50%) scale(0.95);
+}
+
+@media (max-width: 1200px) {
+  .listings-content {
+    width: 60%;
+  }
+}
+
+@media (max-width: 900px) {
+  .listings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .listings-layout {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .listings-map {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - 80px);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+  }
+  
+  .listings-map.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+  
+  .listings-content {
+    width: 100%;
+    max-width: none;
+    padding: 24px 16px;
+    height: auto;
+    overflow: visible;
+  }
+  
+  .btn-map-overlay {
+    display: inline-flex;
+  }
+  
+  .listings-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}

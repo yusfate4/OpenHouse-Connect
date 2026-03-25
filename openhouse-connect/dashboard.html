@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard | OpenHouse Connect</title>
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="dashboard.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container navbar">
+      <a href="index.html" class="logo">
+        <i data-lucide="home"></i>
+        <span>OpenHouse <span class="text-gradient">Connect</span></span>
+      </a>
+      
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="listings.html">Listings</a>
+        <a href="property.html">Properties</a>
+        <a href="dashboard.html" class="active">Dashboard</a>
+      </nav>
+
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menu">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-menu-close" id="mobile-menu-close"><i data-lucide="x"></i></button>
+    <nav class="mobile-nav-links">
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="property.html">Properties</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+  </div>
+
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar -->
+    <aside class="dashboard-sidebar">
+      <div class="sidebar-profile">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=150" alt="User Avatar">
+        <div>
+          <h4>Alex Johnson</h4>
+          <p>alex@example.com</p>
+        </div>
+      </div>
+      
+      <nav class="sidebar-nav">
+        <!-- Dashboard Navigation varies slightly by tab, simplified here to unify -->
+        <a href="#" class="active"><i data-lucide="layout-dashboard"></i> Overview</a>
+        <a href="#"><i data-lucide="heart"></i> Saved Properties</a>
+        <a href="#"><i data-lucide="message-square"></i> Inquiries</a>
+        <a href="#"><i data-lucide="settings"></i> Settings</a>
+        <a href="#" style="margin-top: auto;"><i data-lucide="log-out"></i> Sign Out</a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+      
+      <div class="dashboard-header">
+        <h1>Dashboard</h1>
+        
+        <!-- View Toggle (Seeker vs Owner) -->
+        <div class="view-tabs">
+          <button class="view-tab active" data-target="seeker-view">👤 Seeker</button>
+          <button class="view-tab" data-target="owner-view">🏠 Owner / Agent</button>
+        </div>
+      </div>
+
+      <!-- SEEKER VIEW -->
+      <section id="seeker-view" class="tab-content active">
+        
+        <div class="analytics-grid" style="grid-template-columns: repeat(2, 1fr);">
+          <div class="stat-card">
+            <div class="stat-icon"><i data-lucide="heart"></i></div>
+            <div class="stat-content">
+              <h4>Saved Properties</h4>
+              <div class="value">12</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i data-lucide="send"></i></div>
+            <div class="stat-content">
+              <h4>Active Inquiries</h4>
+              <div class="value">3</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-table-wrapper">
+          <div class="data-table-header">
+            <h3>Recent Inquiries</h3>
+            <button class="btn btn-outline" style="padding: 8px 16px; font-size: 0.85rem;">View All</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Agent</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Modern Glass Villa</strong><br><span style="color:var(--color-text-secondary); font-size:0.85rem;">123 Palm Ave, Beverly Hills</span></td>
+                <td>Michael R.</td>
+                <td><span class="badge badge-success">Replied</span></td>
+                <td>Oct 24, 2026</td>
+                <td><a href="#" style="color: var(--color-primary); font-weight: 600;">View Message</a></td>
+              </tr>
+              <tr>
+                <td><strong>Luxury Urban Penthouse</strong><br><span style="color:var(--color-text-secondary); font-size:0.85rem;">45 Skyline Blvd, NY</span></td>
+                <td>Sarah W.</td>
+                <td><span class="badge" style="background-color: var(--color-warning); color: #fff;">Pending</span></td>
+                <td>Oct 22, 2026</td>
+                <td><a href="#" style="color: var(--color-primary); font-weight: 600;">View Message</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+      </section>
+
+      <!-- OWNER VIEW -->
+      <section id="owner-view" class="tab-content">
+        
+        <div class="analytics-grid">
+          <div class="stat-card">
+            <div class="stat-icon"><i data-lucide="home"></i></div>
+            <div class="stat-content">
+              <h4>Active Listings</h4>
+              <div class="value">4</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i data-lucide="eye"></i></div>
+            <div class="stat-content">
+              <h4>Total Views</h4>
+              <div class="value">1,248</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon"><i data-lucide="mail"></i></div>
+            <div class="stat-content">
+              <h4>New Inquiries</h4>
+              <div class="value">18</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Listing Form (Stepper) -->
+        <div class="data-table-header" style="padding-left: 0; border: none; margin-bottom: 24px;">
+          <h3>Add New Listing</h3>
+        </div>
+        
+        <div class="form-card">
+          <div class="stepper">
+            <div class="step active">
+              <div class="step-circle">1</div>
+              <div class="step-label">Basic Details</div>
+            </div>
+            <div class="step">
+              <div class="step-circle">2</div>
+              <div class="step-label">Photos & Amenities</div>
+            </div>
+            <div class="step">
+              <div class="step-circle">3</div>
+              <div class="step-label">Pricing</div>
+            </div>
+          </div>
+
+          <form style="display: flex; flex-direction: column; gap: 24px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+              <div class="form-group">
+                <label>Property Title</label>
+                <input type="text" placeholder="E.g. Beautiful Modern Family Home" style="width:100%; padding:12px; border:1px solid #E2E8F0; border-radius:4px;">
+              </div>
+              <div class="form-group">
+                <label>Property Type</label>
+                <select style="width:100%; padding:12px; border:1px solid #E2E8F0; border-radius:4px;">
+                  <option>House</option>
+                  <option>Apartment</option>
+                  <option>Condo</option>
+                  <option>Commercial</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Address</label>
+              <input type="text" placeholder="123 Main St, City, State ZIP" style="width:100%; padding:12px; border:1px solid #E2E8F0; border-radius:4px;">
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+              <div class="form-group">
+                <label>Bedrooms</label>
+                <input type="number" placeholder="0" style="width:100%; padding:12px; border:1px solid #E2E8F0; border-radius:4px;">
+              </div>
+              <div class="form-group">
+                <label>Bathrooms</label>
+                <input type="number" placeholder="0.0" style="width:100%; padding:12px; border:1px solid #E2E8F0; border-radius:4px;">
+              </div>
+              <div class="form-group">
+                <label>Square Feet</label>
+                <input type="number" placeholder="1000" style="width:100%; padding:12px; border:1px solid #E2E8F0; border-radius:4px;">
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 16px; margin-top: 16px;">
+              <button type="button" class="btn btn-outline">Cancel</button>
+              <button type="button" class="btn btn-primary" onclick="alert('Proceeding to Step 2...')">Next Step <i data-lucide="arrow-right"></i></button>
+            </div>
+          </form>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    lucide.createIcons();
+
+    // Tab Switching Logic
+    const viewTabs = document.querySelectorAll('.view-tab');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    viewTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // Remove active class from all tabs and contents
+        viewTabs.forEach(t => t.classList.remove('active'));
+        tabContents.forEach(c => c.classList.remove('active'));
+
+        // Add active class to clicked tab and corresponding content
+        tab.classList.add('active');
+        const targetId = tab.getAttribute('data-target');
+        const targetContent = document.getElementById(targetId);
+        if (targetContent) {
+          targetContent.classList.add('active');
+        }
+      });
+    });
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
